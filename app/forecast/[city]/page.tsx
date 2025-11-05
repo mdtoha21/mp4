@@ -1,10 +1,15 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 
 export default function ForecastPage() {
-  const params = useSearchParams();
-  const city = params.get('city') || 'New York';
+  const params = useParams();
+  let cityParam = params.city;
+
+
+  const city =
+    typeof cityParam === 'string' ? cityParam : cityParam?.[0] || 'New York';
+
   const [data, setData] = useState<any>(null);
 
   useEffect(() => {
@@ -17,7 +22,9 @@ export default function ForecastPage() {
 
   return (
     <main className="p-10">
-      <h1 className="text-2xl font-bold mb-4">Weather in {city}</h1>
+      <h1 className="text-2xl font-bold mb-4">
+        Weather in {decodeURIComponent(city)}
+      </h1>
       <ul>
         {data.days?.slice(0, 5).map((day: any) => (
           <li key={day.datetime}>
@@ -28,3 +35,4 @@ export default function ForecastPage() {
     </main>
   );
 }
+
